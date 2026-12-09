@@ -1,0 +1,637 @@
+{% extends "base.html" %}
+
+{% block title %}Interpretación - Análisis de Regresión Canónica{% endblock %}
+
+{% block content %}
+<div class="interpretation-section">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-lightbulb me-3"></i>
+                Interpretación de Resultados
+            </h1>
+            <p class="lead">Comprende qué significan los resultados para tu investigación</p>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Indicator -->
+<div class="progress-indicator">
+    <div class="progress-step completed">
+        <i class="fas fa-home fa-2x mb-2"></i>
+        <div>Inicio</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-book fa-2x mb-2"></i>
+        <div>Teoría</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-database fa-2x mb-2"></i>
+        <div>Datos</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-search fa-2x mb-2"></i>
+        <div>Análisis</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-chart-bar fa-2x mb-2"></i>
+        <div>Resultados</div>
+    </div>
+    <div class="progress-step active">
+        <i class="fas fa-lightbulb fa-2x mb-2"></i>
+        <div>Interpretación</div>
+    </div>
+</div>
+
+<!-- Loading State -->
+<div id="loadingInterpretation" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+    <h4 class="mt-3">Generando interpretación...</h4>
+    <p class="text-muted">Analizando los resultados para generar insights</p>
+</div>
+
+<!-- Interpretation Content -->
+<div id="interpretationContent" style="display: none;">
+    <!-- General Interpretation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-brain me-2"></i>Interpretación General</h3>
+                </div>
+                <div class="card-body">
+                    <div id="generalInterpretation" class="alert alert-info">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Canonical Pairs Interpretation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-link me-2"></i>Interpretación por Par Canónico</h3>
+                </div>
+                <div class="card-body">
+                    <div id="pairsInterpretation">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Redundancy Analysis -->
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-exchange-alt me-2"></i>Análisis de Redundancia</h4>
+                </div>
+                <div class="card-body">
+                    <div id="redundancyAnalysis">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-chart-pie me-2"></i>Varianza Explicada</h4>
+                </div>
+                <div class="card-body">
+                    <div id="varianceExplanation">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Variable Importance -->
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-weight-hanging me-2"></i>Variables X Más Importantes</h4>
+                </div>
+                <div class="card-body">
+                    <div id="importantXVariables">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-weight-hanging me-2"></i>Variables Y Más Importantes</h4>
+                </div>
+                <div class="card-body">
+                    <div id="importantYVariables">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Practical Implications -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-lightbulb me-2"></i>Implicaciones Prácticas</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-thumbs-up text-success me-2"></i>Fortalezas del Modelo</h5>
+                            <div id="modelStrengths">
+                                <!-- Se llenará dinámicamente -->
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-exclamation-triangle text-warning me-2"></i>Limitaciones</h5>
+                            <div id="modelLimitations">
+                                <!-- Se llenará dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Educational Tips -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-graduation-cap me-2"></i>Consejos para la Interpretación</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-chart-line text-primary me-2"></i>Correlaciones</h6>
+                            <ul class="list-unstyled">
+                                <li>• > 0.7: Muy fuerte</li>
+                                <li>• 0.5-0.7: Moderada</li>
+                                <li>• 0.3-0.5: Débil</li>
+                                <li>• < 0.3: Muy débil</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-weight-hanging text-success me-2"></i>Cargas Canónicas</h6>
+                            <ul class="list-unstyled">
+                                <li>• |carga| > 0.7: Muy importante</li>
+                                <li>• |carga| = 0.5-0.7: Importante</li>
+                                <li>• |carga| = 0.3-0.5: Moderada</li>
+                                <li>• |carga| < 0.3: Poco importante</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-check-circle text-warning me-2"></i>Significancia</h6>
+                            <ul class="list-unstyled">
+                                <li>• p < 0.001: Muy significativo</li>
+                                <li>• p < 0.01: Significativo</li>
+                                <li>• p < 0.05: Moderadamente significativo</li>
+                                <li>• p ≥ 0.05: No significativo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendations -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-compass me-2"></i>Recomendaciones</h3>
+                </div>
+                <div class="card-body">
+                    <div id="recommendations">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3>¿Qué hacer ahora?</h3>
+                <p class="text-muted">Has completado el análisis de regresión canónica. Aquí tienes algunas opciones:</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <i class="fas fa-print me-2"></i>
+                        Imprimir Resultados
+                    </button>
+                    <button class="btn btn-info" id="exportResults">
+                        <i class="fas fa-download me-2"></i>
+                        Exportar Datos
+                    </button>
+                    <button class="btn btn-warning" id="newAnalysis">
+                        <i class="fas fa-redo me-2"></i>
+                        Nuevo Análisis
+                    </button>
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-home me-2"></i>
+                        Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function() {
+        loadInterpretation();
+        
+        // Event listeners
+        $('#newAnalysis').click(startNewAnalysis);
+        $('#exportResults').click(exportResults);
+    });
+    
+    async function loadInterpretation() {
+        try {
+            // Mostrar loading
+            $('#loadingInterpretation').show();
+            $('#interpretationContent').hide();
+            
+            // Cargar interpretación
+            const response = await makeAjaxRequest('/api/get_interpretation');
+            
+            if (response.success) {
+                // Ocultar loading y mostrar contenido
+                $('#loadingInterpretation').hide();
+                $('#interpretationContent').show();
+                
+                // Mostrar interpretación
+                displayInterpretation(response.interpretation, response.significance_results, response.redundancy_results);
+                
+            } else {
+                showAlert('Error al cargar la interpretación: ' + response.error, 'error');
+            }
+        } catch (error) {
+            $('#loadingInterpretation').hide();
+            showAlert('Error al cargar la interpretación: ' + error.message, 'error');
+            
+            // Mostrar mensaje de error
+            $('#interpretationContent').html(`
+                <div class="alert alert-danger text-center">
+                    <h4><i class="fas fa-exclamation-triangle me-2"></i>Error al Cargar Interpretación</h4>
+                    <p>No se pudo cargar la interpretación de los resultados. Por favor, asegúrate de haber ejecutado el análisis primero.</p>
+                    <a href="/analisis" class="btn btn-warning">
+                        <i class="fas fa-arrow-left me-2"></i>Volver al Análisis
+                    </a>
+                </div>
+            `).show();
+        }
+    }
+    
+    function displayInterpretation(interpretation, significanceResults, redundancyResults) {
+        // Interpretación general
+        if (interpretation.general) {
+            $('#generalInterpretation').html(`
+                <h5><i class="fas fa-info-circle me-2"></i>Resumen del Análisis</h5>
+                <p>${interpretation.general}</p>
+            `);
+        }
+        
+        // Interpretación por pares
+        if (interpretation.pairs) {
+            displayPairsInterpretation(interpretation.pairs);
+        }
+        
+        // Análisis de redundancia
+        if (redundancyResults) {
+            displayRedundancyAnalysis(redundancyResults);
+        }
+        
+        // Variables importantes
+        if (interpretation.pairs && interpretation.pairs.length > 0) {
+            displayImportantVariables(interpretation.pairs);
+        }
+        
+        // Implicaciones prácticas
+        displayPracticalImplications(interpretation, significanceResults);
+        
+        // Recomendaciones
+        displayRecommendations(interpretation, significanceResults);
+    }
+    
+    function displayPairsInterpretation(pairs) {
+        const pairsHtml = pairs.map(pair => {
+            const strengthText = getCorrelationStrength(pair.correlation);
+            const significanceText = pair.significant ? 
+                `<span class="badge bg-success">Significativo</span>` : 
+                `<span class="badge bg-secondary">No significativo</span>`;
+            
+            let pairHtml = `
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>Par Canónico ${pair.pair} ${significanceText}</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small><strong>Correlación:</strong> ${pair.correlation.toFixed(3)} (${strengthText})</small>
+                            </div>
+                            <div class="col-md-6">
+                                <small><strong>Varianza explicada:</strong> ${(pair.variance_explained * 100).toFixed(1)}%</small>
+                            </div>
+                        </div>
+                    </div>
+            `;
+            
+            if (pair.significant && pair.important_x_vars && pair.important_y_vars) {
+                pairHtml += `
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Variables X más importantes:</h6>
+                                <ul class="list-unstyled">
+                                    ${pair.important_x_vars.slice(0, 3).map(([varName, loading]) => 
+                                        `<li><strong>${varName}:</strong> ${loading.toFixed(3)}</li>`
+                                    ).join('')}
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Variables Y más importantes:</h6>
+                                <ul class="list-unstyled">
+                                    ${pair.important_y_vars.slice(0, 3).map(([varName, loading]) => 
+                                        `<li><strong>${varName}:</strong> ${loading.toFixed(3)}</li>`
+                                    ).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            pairHtml += `</div>`;
+            return pairHtml;
+        }).join('');
+        
+        $('#pairsInterpretation').html(pairsHtml);
+    }
+    
+    function displayRedundancyAnalysis(redundancyResults) {
+        const redundancyHtml = `
+            <h6>Redundancia entre conjuntos de variables:</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h4 class="text-primary">${(redundancyResults.total_redundancy_x_to_y * 100).toFixed(1)}%</h4>
+                            <small>Y explicada por X</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h4 class="text-success">${(redundancyResults.total_redundancy_y_to_x * 100).toFixed(1)}%</h4>
+                            <small>X explicada por Y</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <p class="text-muted">
+                    <small>
+                        La redundancia indica qué proporción de la varianza de un conjunto de variables 
+                        puede ser predicha por el otro conjunto a través de las variables canónicas.
+                    </small>
+                </p>
+            </div>
+        `;
+        
+        $('#redundancyAnalysis').html(redundancyHtml);
+        
+        // Varianza explicada
+        const varianceHtml = `
+            <p>La varianza explicada por cada par canónico:</p>
+            <div class="progress-stacked">
+                ${redundancyResults.var_explained_x.map((variance, index) => `
+                    <div class="progress" style="height: 20px;">
+                        <div class="progress-bar" style="width: ${variance * 100}%">
+                            Par ${index + 1}: ${(variance * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+        $('#varianceExplanation').html(varianceHtml);
+    }
+    
+    function displayImportantVariables(pairs) {
+        // Variables X importantes (del primer par significativo)
+        const significantPair = pairs.find(pair => pair.significant);
+        
+        if (significantPair && significantPair.important_x_vars) {
+            const xVarsHtml = `
+                <div class="list-group">
+                    ${significantPair.important_x_vars.map(([varName, loading]) => `
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong>${varName}</strong></span>
+                            <div>
+                                <span class="badge ${Math.abs(loading) > 0.7 ? 'bg-success' : Math.abs(loading) > 0.5 ? 'bg-warning' : 'bg-secondary'} rounded-pill">
+                                    ${loading.toFixed(3)}
+                                </span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        Basado en el primer par canónico significativo.
+                    </small>
+                </div>
+            `;
+            $('#importantXVariables').html(xVarsHtml);
+        }
+        
+        if (significantPair && significantPair.important_y_vars) {
+            const yVarsHtml = `
+                <div class="list-group">
+                    ${significantPair.important_y_vars.map(([varName, loading]) => `
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong>${varName}</strong></span>
+                            <div>
+                                <span class="badge ${Math.abs(loading) > 0.7 ? 'bg-success' : Math.abs(loading) > 0.5 ? 'bg-warning' : 'bg-secondary'} rounded-pill">
+                                    ${loading.toFixed(3)}
+                                </span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        Basado en el primer par canónico significativo.
+                    </small>
+                </div>
+            `;
+            $('#importantYVariables').html(yVarsHtml);
+        }
+    }
+    
+    function displayPracticalImplications(interpretation, significanceResults) {
+        const significantPairs = interpretation.pairs ? interpretation.pairs.filter(pair => pair.significant).length : 0;
+        
+        let strengthsHtml = '';
+        let limitationsHtml = '';
+        
+        if (significantPairs > 0) {
+            const maxCorr = Math.max(...interpretation.pairs.map(pair => pair.correlation));
+            
+            strengthsHtml = `
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Se encontraron ${significantPairs} pares canónicos significativos</li>
+                    <li><i class="fas fa-check text-success me-2"></i>La correlación máxima es ${maxCorr.toFixed(3)}</li>
+                    <li><i class="fas fa-check text-success me-2"></i>El modelo captura relaciones lineales entre los conjuntos</li>
+                    ${maxCorr > 0.7 ? '<li><i class="fas fa-check text-success me-2"></i>Relaciones muy fuertes detectadas</li>' : ''}
+                </ul>
+            `;
+            
+            limitationsHtml = `
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>Solo detecta relaciones lineales</li>
+                    <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>Sensible a outliers</li>
+                    ${maxCorr < 0.5 ? '<li><i class="fas fa-exclamation-triangle text-warning me-2"></i>Correlaciones relativamente débiles</li>' : ''}
+                    <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>Requiere variables numéricas</li>
+                </ul>
+            `;
+        } else {
+            strengthsHtml = `
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-info text-info me-2"></i>El análisis fue ejecutado correctamente</li>
+                    <li><i class="fas fa-info text-info me-2"></i>Proporciona una línea base para futuros análisis</li>
+                </ul>
+            `;
+            
+            limitationsHtml = `
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-times text-danger me-2"></i>No se encontraron relaciones significativas</li>
+                    <li><i class="fas fa-times text-danger me-2"></i>Puede requerir más datos o diferentes variables</li>
+                    <li><i class="fas fa-times text-danger me-2"></i>Las relaciones pueden ser no lineales</li>
+                </ul>
+            `;
+        }
+        
+        $('#modelStrengths').html(strengthsHtml);
+        $('#modelLimitations').html(limitationsHtml);
+    }
+    
+    function displayRecommendations(interpretation, significanceResults) {
+        const significantPairs = interpretation.pairs ? interpretation.pairs.filter(pair => pair.significant).length : 0;
+        
+        let recommendationsHtml = '';
+        
+        if (significantPairs > 0) {
+            const maxCorr = Math.max(...interpretation.pairs.map(pair => pair.correlation));
+            
+            recommendationsHtml = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-arrow-right text-primary me-2"></i>Siguientes pasos:</h6>
+                        <ul>
+                            <li>Validar los resultados con datos independientes</li>
+                            <li>Examinar la estabilidad temporal de las relaciones</li>
+                            <li>Considerar análisis de sensibilidad</li>
+                            ${maxCorr > 0.7 ? '<li>Explorar aplicaciones predictivas del modelo</li>' : ''}
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-lightbulb text-warning me-2"></i>Mejoras potenciales:</h6>
+                        <ul>
+                            <li>Incluir más variables relevantes</li>
+                            <li>Aumentar el tamaño de la muestra</li>
+                            <li>Considerar transformaciones no lineales</li>
+                            <li>Evaluar métodos de regularización</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        } else {
+            recommendationsHtml = `
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Recomendaciones importantes:</h6>
+                    <ul class="mb-0">
+                        <li><strong>Revisar los datos:</strong> Verificar la calidad y completitud de las variables</li>
+                        <li><strong>Explorar transformaciones:</strong> Considerar log, sqrt u otras transformaciones</li>
+                        <li><strong>Aumentar muestra:</strong> Más observaciones pueden revelar patrones débiles</li>
+                        <li><strong>Métodos alternativos:</strong> Considerar análisis no lineales o de factores</li>
+                        <li><strong>Revisión teórica:</strong> Evaluar si las variables son conceptualmente relevantes</li>
+                    </ul>
+                </div>
+            `;
+        }
+        
+        $('#recommendations').html(recommendationsHtml);
+    }
+    
+    function getCorrelationStrength(correlation) {
+        if (correlation > 0.7) return 'Muy fuerte';
+        if (correlation > 0.5) return 'Moderada';
+        if (correlation > 0.3) return 'Débil';
+        return 'Muy débil';
+    }
+    
+    async function startNewAnalysis() {
+        if (confirm('¿Estás seguro de que quieres comenzar un nuevo análisis? Se perderán los datos y resultados actuales.')) {
+            try {
+                await makeAjaxRequest('/api/clear_session');
+                window.location.href = '/datos';
+            } catch (error) {
+                showAlert('Error al limpiar la sesión: ' + error.message, 'error');
+            }
+        }
+    }
+    
+    function exportResults() {
+        // Crear contenido para exportar
+        const content = {
+            timestamp: new Date().toISOString(),
+            analysis_type: 'Canonical Correlation Analysis',
+            summary: {
+                // Datos que se pueden exportar
+            }
+        };
+        
+        // Crear y descargar archivo
+        const blob = new Blob([JSON.stringify(content, null, 2)], {type: 'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'canonical_analysis_results.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        showAlert('Resultados exportados exitosamente', 'success');
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Análisis de Regresión Canónica{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">
+                <i class="fas fa-chart-line me-3"></i>
+                Análisis de Regresión Canónica
+            </h1>
+            <p class="lead">Herramienta Educativa Interactiva</p>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Indicator -->
+<div class="progress-indicator">
+    <div class="progress-step active">
+        <i class="fas fa-home fa-2x mb-2"></i>
+        <div>Inicio</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-book fa-2x mb-2"></i>
+        <div>Teoría</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-database fa-2x mb-2"></i>
+        <div>Datos</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-search fa-2x mb-2"></i>
+        <div>Análisis</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-chart-bar fa-2x mb-2"></i>
+        <div>Resultados</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-lightbulb fa-2x mb-2"></i>
+        <div>Interpretación</div>
+    </div>
+</div>
+
+<!-- Introduction Section -->
+<div class="row mb-5">
+    <div class="col-lg-8">
+        <div class="card feature-card">
+            <div class="card-body">
+                <h2 class="card-title">¿Qué es la Regresión Canónica?</h2>
+                <p class="card-text">
+                    La <strong>Regresión Canónica</strong> es una técnica estadística multivariada que permite analizar las relaciones entre dos conjuntos de variables. Es especialmente útil cuando necesitas:
+                </p>
+                <ul class="mb-4">
+                    <li><strong>Analizar relaciones complejas</strong> entre múltiples variables</li>
+                    <li><strong>Encontrar combinaciones lineales</strong> que maximicen la correlación</li>
+                    <li><strong>Reducir dimensionalidad</strong> manteniendo la información relevante</li>
+                    <li><strong>Interpretar patrones</strong> en datos multidimensionales</li>
+                </ul>
+                
+                <h3>¿Cómo funciona esta herramienta?</h3>
+                <p>Esta aplicación te guía paso a paso a través del proceso completo:</p>
+                <ol>
+                    <li><strong>Teoría</strong>: Aprende los conceptos fundamentales</li>
+                    <li><strong>Datos</strong>: Carga tus datos o genera datos sintéticos</li>
+                    <li><strong>Análisis</strong>: Configura y ejecuta el análisis</li>
+                    <li><strong>Resultados</strong>: Visualiza los resultados</li>
+                    <li><strong>Interpretación</strong>: Comprende qué significan los resultados</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="education-tip">
+            <h4><i class="fas fa-lightbulb me-2"></i>Consejo Educativo</h4>
+            <p>Esta herramienta está diseñada para aprender paso a paso. Cada sección incluye explicaciones detalladas y ejemplos prácticos.</p>
+            <p><strong>¡Comienza por la sección de Teoría para entender los conceptos básicos!</strong></p>
+            <a href="/teoria" class="btn btn-light btn-sm">
+                <i class="fas fa-book me-2"></i>Ir a Teoría
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Características de la Aplicación</h2>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                <h4 class="card-title">Análisis Completo</h4>
+                <ul class="list-unstyled">
+                    <li>✓ Correlaciones canónicas</li>
+                    <li>✓ Variables canónicas</li>
+                    <li>✓ Cargas canónicas</li>
+                    <li>✓ Pruebas de significancia</li>
+                    <li>✓ Análisis de redundancia</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-bar fa-3x text-secondary mb-3"></i>
+                <h4 class="card-title">Visualizaciones</h4>
+                <ul class="list-unstyled">
+                    <li>✓ Gráficos de correlación</li>
+                    <li>✓ Mapas de calor</li>
+                    <li>✓ Diagramas de dispersión</li>
+                    <li>✓ Gráficos de cargas</li>
+                    <li>✓ Biplot interactivo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-tools fa-3x text-warning mb-3"></i>
+                <h4 class="card-title">Funcionalidades</h4>
+                <ul class="list-unstyled">
+                    <li>✓ Carga de datos CSV</li>
+                    <li>✓ Generación de datos sintéticos</li>
+                    <li>✓ Análisis interactivo</li>
+                    <li>✓ Explicaciones paso a paso</li>
+                    <li>✓ Interpretación automática</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Application Examples -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Ejemplos de Aplicación</h2>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-shopping-cart text-primary me-2"></i>
+                    Marketing y Negocios
+                </h5>
+                <p class="card-text">
+                    Analizar la relación entre características del producto (precio, calidad, servicio) 
+                    y satisfacción del cliente (lealtad, recomendación, satisfacción general).
+                </p>
+                <div class="text-muted small">
+                    <strong>Variables X:</strong> Precio, Calidad, Servicio<br>
+                    <strong>Variables Y:</strong> Satisfacción, Lealtad, Recomendación
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-graduation-cap text-success me-2"></i>
+                    Educación
+                </h5>
+                <p class="card-text">
+                    Estudiar la relación entre métodos de enseñanza (clases magistrales, trabajo grupal, tecnología) 
+                    y rendimiento académico (calificaciones, participación, motivación).
+                </p>
+                <div class="text-muted small">
+                    <strong>Variables X:</strong> Métodos de enseñanza<br>
+                    <strong>Variables Y:</strong> Rendimiento académico
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-heartbeat text-danger me-2"></i>
+                    Salud y Bienestar
+                </h5>
+                <p class="card-text">
+                    Explorar la relación entre factores de estilo de vida (ejercicio, dieta, sueño) 
+                    y indicadores de salud (energía, estado de ánimo, salud general).
+                </p>
+                <div class="text-muted small">
+                    <strong>Variables X:</strong> Estilo de vida<br>
+                    <strong>Variables Y:</strong> Indicadores de salud
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-brain text-info me-2"></i>
+                    Psicología
+                </h5>
+                <p class="card-text">
+                    Analizar la relación entre rasgos de personalidad (extraversión, neuroticismo, apertura) 
+                    y comportamientos (rendimiento laboral, relaciones sociales, bienestar).
+                </p>
+                <div class="text-muted small">
+                    <strong>Variables X:</strong> Rasgos de personalidad<br>
+                    <strong>Variables Y:</strong> Comportamientos
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Start Section -->
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3 class="card-title">¿Listo para comenzar?</h3>
+                <p class="card-text">
+                    Sigue estos pasos para realizar tu primer análisis de regresión canónica:
+                </p>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                            <a href="/teoria" class="btn btn-primary btn-lg">
+                                <i class="fas fa-book me-2"></i>
+                                1. Aprender Teoría
+                            </a>
+                            <a href="/datos" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-database me-2"></i>
+                                2. Preparar Datos
+                            </a>
+                            <a href="/analisis" class="btn btn-warning btn-lg">
+                                <i class="fas fa-search me-2"></i>
+                                3. Realizar Análisis
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Actualizar indicador de progreso
+    $(document).ready(function() {
+        // Marcar el paso actual como activo
+        $('.progress-step').first().addClass('active');
+    });
+</script>
+{% endblock %}

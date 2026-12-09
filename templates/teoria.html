@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+
+{% block title %}Teoría - Análisis de Regresión Canónica{% endblock %}
+
+{% block content %}
+<div class="theory-section">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-book me-3"></i>
+                Fundamentos Teóricos
+            </h1>
+            <p class="lead">Aprende los conceptos fundamentales de la Regresión Canónica</p>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Indicator -->
+<div class="progress-indicator">
+    <div class="progress-step completed">
+        <i class="fas fa-home fa-2x mb-2"></i>
+        <div>Inicio</div>
+    </div>
+    <div class="progress-step active">
+        <i class="fas fa-book fa-2x mb-2"></i>
+        <div>Teoría</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-database fa-2x mb-2"></i>
+        <div>Datos</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-search fa-2x mb-2"></i>
+        <div>Análisis</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-chart-bar fa-2x mb-2"></i>
+        <div>Resultados</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-lightbulb fa-2x mb-2"></i>
+        <div>Interpretación</div>
+    </div>
+</div>
+
+<!-- Content Tabs -->
+<div class="row">
+    <div class="col-12">
+        <ul class="nav nav-tabs nav-justified mb-4" id="theoryTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="conceptos-tab" data-bs-toggle="tab" data-bs-target="#conceptos" type="button">
+                    <i class="fas fa-lightbulb me-2"></i>Conceptos Básicos
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="matematicas-tab" data-bs-toggle="tab" data-bs-target="#matematicas" type="button">
+                    <i class="fas fa-calculator me-2"></i>Matemáticas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="interpretacion-tab" data-bs-toggle="tab" data-bs-target="#interpretacion" type="button">
+                    <i class="fas fa-search me-2"></i>Interpretación
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="aplicaciones-tab" data-bs-toggle="tab" data-bs-target="#aplicaciones" type="button">
+                    <i class="fas fa-cogs me-2"></i>Aplicaciones
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="theoryTabsContent">
+            <!-- Conceptos Básicos -->
+            <div class="tab-pane fade show active" id="conceptos" role="tabpanel">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-question-circle me-2"></i>¿Qué es la Regresión Canónica?</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="conceptos-content">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Cargando...</span>
+                                    </div>
+                                    <p>Cargando contenido educativo...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock me-2"></i>¿Cuándo usar Regresión Canónica?</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>La regresión canónica es útil cuando:</p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Tienes <strong>dos conjuntos de variables</strong> (X e Y)
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Quieres encontrar <strong>relaciones lineales</strong> entre los conjuntos
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Necesitas <strong>reducir dimensionalidad</strong> manteniendo la información
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Buscas <strong>patrones subyacentes</strong> en los datos
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="education-tip">
+                            <h4><i class="fas fa-info-circle me-2"></i>Términos Clave</h4>
+                            <dl>
+                                <dt>Variables Canónicas</dt>
+                                <dd>Combinaciones lineales que maximizan la correlación</dd>
+                                
+                                <dt>Correlación Canónica</dt>
+                                <dd>Medida de fuerza de relación (0 a 1)</dd>
+                                
+                                <dt>Cargas Canónicas</dt>
+                                <dd>Correlaciones entre variables originales y canónicas</dd>
+                                
+                                <dt>Pares Canónicos</dt>
+                                <dd>Cada par de variables canónicas (X, Y)</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Matemáticas -->
+            <div class="tab-pane fade" id="matematicas" role="tabpanel">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-calculator me-2"></i>Formulación Matemática</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="matematicas-content">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Cargando...</span>
+                                    </div>
+                                    <p>Cargando contenido educativo...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cogs me-2"></i>Algoritmo de Cálculo</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h5>Pasos del Algoritmo:</h5>
+                                        <ol class="list-group list-group-numbered">
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                    <div class="fw-bold">Normalización</div>
+                                                    Centrar las variables X e Y (restar la media)
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">1</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                    <div class="fw-bold">Matrices de Covarianza</div>
+                                                    Calcular S<sub>xx</sub>, S<sub>yy</sub>, S<sub>xy</sub>
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">2</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                    <div class="fw-bold">Eigenvalores</div>
+                                                    Resolver el problema de eigenvalores
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">3</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                    <div class="fw-bold">Variables Canónicas</div>
+                                                    Calcular las combinaciones lineales
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">4</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                    <div class="fw-bold">Correlaciones</div>
+                                                    Obtener las correlaciones canónicas
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">5</span>
+                                            </li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="education-tip">
+                            <h4><i class="fas fa-formula me-2"></i>Notación Matemática</h4>
+                            <p><strong>Variables Canónicas:</strong></p>
+                            <ul class="list-unstyled">
+                                <li>U = a₁X₁ + a₂X₂ + ... + aₚXₚ</li>
+                                <li>V = b₁Y₁ + b₂Y₂ + ... + bₑYₑ</li>
+                            </ul>
+                            
+                            <p><strong>Objetivo:</strong><br>
+                            Maximizar corr(U, V)</p>
+                            
+                            <p><strong>Restricciones:</strong><br>
+                            Var(U) = Var(V) = 1</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interpretación -->
+            <div class="tab-pane fade" id="interpretacion" role="tabpanel">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-search me-2"></i>Interpretación de Resultados</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="interpretacion-content">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Cargando...</span>
+                                    </div>
+                                    <p>Cargando contenido educativo...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line me-2"></i>Medidas de Bondad de Ajuste</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Medida</th>
+                                                <th>Descripción</th>
+                                                <th>Interpretación</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Correlación Canónica (r)</strong></td>
+                                                <td>Fuerza de la relación lineal</td>
+                                                <td>0 = sin relación, 1 = relación perfecta</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Correlación Canónica²</strong></td>
+                                                <td>Varianza compartida</td>
+                                                <td>Proporción de varianza explicada</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Prueba de Wilks' Lambda</strong></td>
+                                                <td>Significancia estadística</td>
+                                                <td>p &lt; 0.05 = significativo</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Cargas Canónicas</strong></td>
+                                                <td>Importancia de cada variable</td>
+                                                <td>Valores altos = mayor importancia</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="education-tip">
+                            <h4><i class="fas fa-graduation-cap me-2"></i>Guía de Interpretación</h4>
+                            <p><strong>Correlación Canónica:</strong></p>
+                            <ul class="list-unstyled">
+                                <li>• r > 0.7: Muy fuerte</li>
+                                <li>• r = 0.5-0.7: Moderada</li>
+                                <li>• r = 0.3-0.5: Débil</li>
+                                <li>• r < 0.3: Muy débil</li>
+                            </ul>
+                            
+                            <p><strong>Cargas Canónicas:</strong></p>
+                            <ul class="list-unstyled">
+                                <li>• |carga| > 0.7: Muy importante</li>
+                                <li>• |carga| = 0.5-0.7: Importante</li>
+                                <li>• |carga| < 0.5: Menos importante</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aplicaciones -->
+            <div class="tab-pane fade" id="aplicaciones" role="tabpanel">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cogs me-2"></i>Aplicaciones Prácticas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card border-primary">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    <i class="fas fa-chart-line text-primary me-2"></i>
+                                                    Marketing
+                                                </h5>
+                                                <p class="card-text">
+                                                    Relación entre características del producto y satisfacción del cliente
+                                                </p>
+                                                <div class="small text-muted">
+                                                    <strong>X:</strong> Precio, Calidad, Servicio<br>
+                                                    <strong>Y:</strong> Satisfacción, Lealtad, Recomendación
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card border-success">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    <i class="fas fa-heartbeat text-success me-2"></i>
+                                                    Medicina
+                                                </h5>
+                                                <p class="card-text">
+                                                    Relación entre síntomas y resultados de tratamiento
+                                                </p>
+                                                <div class="small text-muted">
+                                                    <strong>X:</strong> Síntomas, Biomarcadores<br>
+                                                    <strong>Y:</strong> Efectividad, Efectos secundarios
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card border-warning">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    <i class="fas fa-graduation-cap text-warning me-2"></i>
+                                                    Educación
+                                                </h5>
+                                                <p class="card-text">
+                                                    Relación entre métodos de enseñanza y resultados académicos
+                                                </p>
+                                                <div class="small text-muted">
+                                                    <strong>X:</strong> Métodos, Recursos, Tecnología<br>
+                                                    <strong>Y:</strong> Calificaciones, Participación, Motivación
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card border-info">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    <i class="fas fa-users text-info me-2"></i>
+                                                    Recursos Humanos
+                                                </h5>
+                                                <p class="card-text">
+                                                    Relación entre habilidades y rendimiento laboral
+                                                </p>
+                                                <div class="small text-muted">
+                                                    <strong>X:</strong> Habilidades técnicas, Experiencia<br>
+                                                    <strong>Y:</strong> Productividad, Satisfacción laboral
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Next Steps -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3>¿Listo para continuar?</h3>
+                <p class="text-muted">Ahora que conoces los fundamentos teóricos, es hora de preparar los datos para el análisis.</p>
+                <a href="/datos" class="btn btn-primary btn-lg">
+                    <i class="fas fa-database me-2"></i>
+                    Continuar con Datos
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Cargar contenido educativo
+    $(document).ready(function() {
+        loadEducationalContent();
+    });
+    
+    async function loadEducationalContent() {
+        try {
+            // Cargar conceptos básicos
+            const conceptosResponse = await makeAjaxRequest('/api/educational_content/conceptos_basicos');
+            $('#conceptos-content').html(marked.parse(conceptosResponse.content));
+            
+            // Cargar matemáticas
+            const matematicasResponse = await makeAjaxRequest('/api/educational_content/matematicas');
+            $('#matematicas-content').html(marked.parse(matematicasResponse.content));
+            
+            // Cargar interpretación
+            const interpretacionResponse = await makeAjaxRequest('/api/educational_content/interpretacion');
+            $('#interpretacion-content').html(marked.parse(interpretacionResponse.content));
+            
+        } catch (error) {
+            console.error('Error loading educational content:', error);
+            showAlert('Error al cargar el contenido educativo', 'error');
+        }
+    }
+</script>
+
+<!-- Marked.js para renderizar markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% endblock %}

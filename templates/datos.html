@@ -1,0 +1,738 @@
+{% extends "base.html" %}
+
+{% block title %}Datos - Análisis de Regresión Canónica{% endblock %}
+
+{% block content %}
+<div class="data-section">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-database me-3"></i>
+                Gestión de Datos
+            </h1>
+            <p class="lead">Carga tus datos o genera datos sintéticos para el análisis</p>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Indicator -->
+<div class="progress-indicator">
+    <div class="progress-step completed">
+        <i class="fas fa-home fa-2x mb-2"></i>
+        <div>Inicio</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-book fa-2x mb-2"></i>
+        <div>Teoría</div>
+    </div>
+    <div class="progress-step active">
+        <i class="fas fa-database fa-2x mb-2"></i>
+        <div>Datos</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-search fa-2x mb-2"></i>
+        <div>Análisis</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-chart-bar fa-2x mb-2"></i>
+        <div>Resultados</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-lightbulb fa-2x mb-2"></i>
+        <div>Interpretación</div>
+    </div>
+</div>
+
+<!-- Data Status -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div id="dataStatus" class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            <span id="statusMessage">No hay datos cargados. Selecciona una opción para comenzar.</span>
+        </div>
+    </div>
+</div>
+
+<!-- Data Management Tabs -->
+<div class="row">
+    <div class="col-12">
+        <ul class="nav nav-tabs nav-justified mb-4" id="dataTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload" type="button">
+                    <i class="fas fa-upload me-2"></i>Cargar Datos
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="generate-tab" data-bs-toggle="tab" data-bs-target="#generate" type="button">
+                    <i class="fas fa-random me-2"></i>Generar Datos
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="examples-tab" data-bs-toggle="tab" data-bs-target="#examples" type="button">
+                    <i class="fas fa-star me-2"></i>Ejemplos
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="explore-tab" data-bs-toggle="tab" data-bs-target="#explore" type="button">
+                    <i class="fas fa-eye me-2"></i>Explorar
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="dataTabsContent">
+            <!-- Upload Data -->
+            <div class="tab-pane fade show active" id="upload" role="tabpanel">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-upload me-2"></i>Cargar Datos desde CSV</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="education-tip mb-4">
+                                    <h5><i class="fas fa-info-circle me-2"></i>¿Cómo cargar datos?</h5>
+                                    <p>
+                                        El archivo CSV debe contener las variables X (predictoras) e Y (respuesta) en columnas separadas.
+                                        Asegúrate de que:
+                                    </p>
+                                    <ul>
+                                        <li>La primera fila contenga los nombres de las variables</li>
+                                        <li>Los datos sean numéricos</li>
+                                        <li>No haya valores faltantes</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="csvFile" class="form-label">Selecciona un archivo CSV</label>
+                                    <input type="file" class="form-control" id="csvFile" accept=".csv">
+                                    <div class="form-text">El archivo debe estar en formato CSV con encabezados.</div>
+                                </div>
+                                
+                                <button type="button" class="btn btn-primary" id="uploadBtn">
+                                    <i class="fas fa-upload me-2"></i>Cargar Archivo
+                                </button>
+                                
+                                <!-- File Info -->
+                                <div id="fileInfo" class="mt-4" style="display: none;">
+                                    <h5>Información del Archivo</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-body text-center">
+                                                    <h6 class="card-title">Filas</h6>
+                                                    <h3 id="fileRows" class="text-primary">0</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-body text-center">
+                                                    <h6 class="card-title">Columnas</h6>
+                                                    <h3 id="fileCols" class="text-primary">0</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Variable Selection -->
+                                    <div class="row mt-4">
+                                        <div class="col-md-6">
+                                            <h6>Variables X (Predictoras)</h6>
+                                            <select multiple class="form-select" id="xVariables" size="6">
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Variables Y (Respuesta)</h6>
+                                            <select multiple class="form-select" id="yVariables" size="6">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-3">
+                                        <button type="button" class="btn btn-success" id="confirmVariables">
+                                            <i class="fas fa-check me-2"></i>Confirmar Selección
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="education-tip">
+                            <h4><i class="fas fa-lightbulb me-2"></i>Consejos</h4>
+                            <p><strong>Formato del archivo:</strong></p>
+                            <ul class="list-unstyled">
+                                <li>• Formato CSV con comas</li>
+                                <li>• Primera fila con nombres</li>
+                                <li>• Solo datos numéricos</li>
+                                <li>• Sin valores faltantes</li>
+                            </ul>
+                            
+                            <p><strong>Ejemplo de estructura:</strong></p>
+                            <div class="bg-light p-2 rounded">
+                                <small>
+                                    Variable1,Variable2,Variable3<br>
+                                    1.2,3.4,5.6<br>
+                                    2.3,4.5,6.7<br>
+                                    ...
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Generate Data -->
+            <div class="tab-pane fade" id="generate" role="tabpanel">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-random me-2"></i>Generar Datos Sintéticos</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="education-tip mb-4">
+                                    <h5><i class="fas fa-info-circle me-2"></i>¿Para qué generar datos?</h5>
+                                    <p>
+                                        Los datos sintéticos te permiten explorar la regresión canónica con patrones conocidos.
+                                        Puedes controlar la fuerza de correlación, el ruido y el tipo de relación.
+                                    </p>
+                                </div>
+                                
+                                <form id="generateForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5>Configuración del Dataset</h5>
+                                            <div class="mb-3">
+                                                <label for="nSamples" class="form-label">Número de muestras</label>
+                                                <input type="range" class="form-range" id="nSamples" min="50" max="500" value="200">
+                                                <div class="text-center">
+                                                    <span id="nSamplesValue">200</span> muestras
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="nFeaturesX" class="form-label">Variables X</label>
+                                                <input type="range" class="form-range" id="nFeaturesX" min="2" max="10" value="4">
+                                                <div class="text-center">
+                                                    <span id="nFeaturesXValue">4</span> variables
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="nFeaturesY" class="form-label">Variables Y</label>
+                                                <input type="range" class="form-range" id="nFeaturesY" min="2" max="10" value="3">
+                                                <div class="text-center">
+                                                    <span id="nFeaturesYValue">3</span> variables
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <h5>Parámetros de Correlación</h5>
+                                            <div class="mb-3">
+                                                <label for="correlationStrength" class="form-label">Fuerza de correlación</label>
+                                                <input type="range" class="form-range" id="correlationStrength" min="0.1" max="0.9" step="0.1" value="0.6">
+                                                <div class="text-center">
+                                                    <span id="correlationStrengthValue">0.6</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="noiseLevel" class="form-label">Nivel de ruido</label>
+                                                <input type="range" class="form-range" id="noiseLevel" min="0.0" max="1.0" step="0.1" value="0.1">
+                                                <div class="text-center">
+                                                    <span id="noiseLevelValue">0.1</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="datasetType" class="form-label">Tipo de dataset</label>
+                                                <select class="form-select" id="datasetType">
+                                                    <option value="Correlación lineal">Correlación lineal</option>
+                                                    <option value="Correlación no lineal">Correlación no lineal</option>
+                                                    <option value="Múltiples factores">Múltiples factores</option>
+                                                    <option value="Dataset ejemplo">Dataset ejemplo</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <button type="button" class="btn btn-warning btn-lg" id="generateBtn">
+                                            <i class="fas fa-random me-2"></i>Generar Datos
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="education-tip">
+                            <h4><i class="fas fa-cogs me-2"></i>Tipos de Dataset</h4>
+                            
+                            <p><strong>Correlación lineal:</strong><br>
+                            Relaciones lineales simples entre X e Y</p>
+                            
+                            <p><strong>Correlación no lineal:</strong><br>
+                            Relaciones cuadráticas y sinusoidales</p>
+                            
+                            <p><strong>Múltiples factores:</strong><br>
+                            Datos con factores latentes subyacentes</p>
+                            
+                            <p><strong>Dataset ejemplo:</strong><br>
+                            Estructura conocida para aprendizaje</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Example Datasets -->
+            <div class="tab-pane fade" id="examples" role="tabpanel">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-star me-2"></i>Datasets de Ejemplo</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="education-tip mb-4">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Datasets Educativos</h5>
+                                    <p>
+                                        Estos datasets han sido diseñados específicamente para demostrar conceptos de regresión canónica
+                                        en diferentes contextos aplicados.
+                                    </p>
+                                </div>
+                                
+                                <div id="exampleDatasets" class="row">
+                                    <!-- Los datasets se cargarán dinámicamente -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Explore Data -->
+            <div class="tab-pane fade" id="explore" role="tabpanel">
+                <div class="row">
+                    <div class="col-12">
+                        <div id="noDataMessage" class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Por favor, carga o genera datos primero para poder explorarlos.
+                        </div>
+                        
+                        <div id="dataExploration" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4><i class="fas fa-table me-2"></i>Variables X</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="xDataInfo">
+                                                <!-- Información de variables X -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4><i class="fas fa-table me-2"></i>Variables Y</h4>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="yDataInfo">
+                                                <!-- Información de variables Y -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5>Matriz de Correlación - Variables X</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="xCorrelationMatrix">
+                                                <!-- Matriz de correlación X -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5>Matriz de Correlación - Variables Y</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="yCorrelationMatrix">
+                                                <!-- Matriz de correlación Y -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Next Steps -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3>¿Datos listos?</h3>
+                <p class="text-muted">Una vez que tengas los datos cargados, podrás proceder con el análisis canónico.</p>
+                <a href="/analisis" class="btn btn-primary btn-lg" id="continueBtn" style="display: none;">
+                    <i class="fas fa-search me-2"></i>
+                    Continuar con Análisis
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let dataLoaded = false;
+    
+    $(document).ready(function() {
+        // Inicializar sliders
+        initializeSliders();
+        
+        // Cargar datasets de ejemplo
+        loadExampleDatasets();
+        
+        // Verificar si hay datos cargados
+        checkDataStatus();
+        
+        // Event listeners
+        $('#uploadBtn').click(uploadFile);
+        $('#generateBtn').click(generateData);
+        $('#confirmVariables').click(confirmVariableSelection);
+        
+        // Tab change listeners
+        $('#explore-tab').on('shown.bs.tab', function() {
+            if (dataLoaded) {
+                loadDataExploration();
+            }
+        });
+    });
+    
+    function initializeSliders() {
+        // Actualizar valores de sliders
+        $('#nSamples').on('input', function() {
+            $('#nSamplesValue').text($(this).val());
+        });
+        
+        $('#nFeaturesX').on('input', function() {
+            $('#nFeaturesXValue').text($(this).val());
+        });
+        
+        $('#nFeaturesY').on('input', function() {
+            $('#nFeaturesYValue').text($(this).val());
+        });
+        
+        $('#correlationStrength').on('input', function() {
+            $('#correlationStrengthValue').text($(this).val());
+        });
+        
+        $('#noiseLevel').on('input', function() {
+            $('#noiseLevelValue').text($(this).val());
+        });
+    }
+    
+    async function checkDataStatus() {
+        try {
+            const response = await makeAjaxRequest('/api/get_data_info');
+            if (response.success) {
+                updateDataStatus(true, 'Datos cargados correctamente');
+                dataLoaded = true;
+                $('#continueBtn').show();
+            }
+        } catch (error) {
+            updateDataStatus(false, 'No hay datos cargados');
+        }
+    }
+    
+    function updateDataStatus(loaded, message) {
+        const statusDiv = $('#dataStatus');
+        const statusMessage = $('#statusMessage');
+        
+        if (loaded) {
+            statusDiv.removeClass('alert-info alert-warning').addClass('alert-success');
+            statusMessage.html('<i class="fas fa-check-circle me-2"></i>' + message);
+            $('#continueBtn').show();
+        } else {
+            statusDiv.removeClass('alert-success alert-warning').addClass('alert-info');
+            statusMessage.html('<i class="fas fa-info-circle me-2"></i>' + message);
+            $('#continueBtn').hide();
+        }
+        
+        dataLoaded = loaded;
+    }
+    
+    async function uploadFile() {
+        const fileInput = $('#csvFile')[0];
+        if (!fileInput.files.length) {
+            showAlert('Por favor, selecciona un archivo CSV', 'warning');
+            return;
+        }
+        
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        
+        showLoading('Cargando archivo...');
+        
+        try {
+            const response = await $.ajax({
+                url: '/api/upload_data',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false
+            });
+            
+            if (response.success) {
+                showAlert(response.message, 'success');
+                displayFileInfo(response.info);
+            }
+        } catch (error) {
+            showAlert('Error al cargar el archivo: ' + error.responseJSON.error, 'error');
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    function displayFileInfo(info) {
+        $('#fileRows').text(info.shape[0]);
+        $('#fileCols').text(info.shape[1]);
+        
+        // Poblar selectores de variables
+        const xSelect = $('#xVariables');
+        const ySelect = $('#yVariables');
+        
+        xSelect.empty();
+        ySelect.empty();
+        
+        info.columns.forEach(col => {
+            xSelect.append(`<option value="${col}">${col}</option>`);
+            ySelect.append(`<option value="${col}">${col}</option>`);
+        });
+        
+        $('#fileInfo').show();
+    }
+    
+    async function confirmVariableSelection() {
+        const xVars = $('#xVariables').val();
+        const yVars = $('#yVariables').val();
+        
+        if (!xVars || !yVars || xVars.length === 0 || yVars.length === 0) {
+            showAlert('Debes seleccionar al menos una variable X e Y', 'warning');
+            return;
+        }
+        
+        showLoading('Configurando variables...');
+        
+        try {
+            const response = await makeAjaxRequest('/api/select_variables', 'POST', JSON.stringify({
+                x_vars: xVars,
+                y_vars: yVars
+            }));
+            
+            if (response.success) {
+                showAlert(response.message, 'success');
+                updateDataStatus(true, `Variables configuradas: ${xVars.length} X, ${yVars.length} Y`);
+            }
+        } catch (error) {
+            showAlert('Error al configurar variables: ' + error.message, 'error');
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    async function generateData() {
+        const params = {
+            n_samples: parseInt($('#nSamples').val()),
+            n_features_x: parseInt($('#nFeaturesX').val()),
+            n_features_y: parseInt($('#nFeaturesY').val()),
+            correlation_strength: parseFloat($('#correlationStrength').val()),
+            noise_level: parseFloat($('#noiseLevel').val()),
+            dataset_type: $('#datasetType').val()
+        };
+        
+        showLoading('Generando datos sintéticos...');
+        
+        try {
+            const response = await makeAjaxRequest('/api/generate_data', 'POST', JSON.stringify(params));
+            
+            if (response.success) {
+                showAlert(response.message, 'success');
+                updateDataStatus(true, `Datos generados: ${response.x_shape[0]} muestras, ${response.x_shape[1]} X, ${response.y_shape[1]} Y`);
+            }
+        } catch (error) {
+            showAlert('Error al generar datos: ' + error.message, 'error');
+        } finally {
+            hideLoading();
+        }
+    }
+    
+    async function loadExampleDatasets() {
+        try {
+            const response = await makeAjaxRequest('/api/example_datasets');
+            
+            if (response.success) {
+                const container = $('#exampleDatasets');
+                container.empty();
+                
+                response.datasets.forEach(dataset => {
+                    const card = createExampleDatasetCard(dataset);
+                    container.append(card);
+                });
+            }
+        } catch (error) {
+            console.error('Error loading example datasets:', error);
+        }
+    }
+    
+    function createExampleDatasetCard(datasetName) {
+        const descriptions = {
+            "Marketing - Producto vs Satisfacción": {
+                icon: "fas fa-shopping-cart",
+                description: "Analiza la relación entre características del producto y satisfacción del cliente",
+                variables: "Precio, Calidad, Servicio → Satisfacción, Lealtad, Recomendación"
+            },
+            "Educación - Métodos vs Rendimiento": {
+                icon: "fas fa-graduation-cap",
+                description: "Estudia la relación entre métodos de enseñanza y rendimiento académico",
+                variables: "Métodos de enseñanza → Calificaciones, Participación, Motivación"
+            },
+            "Salud - Estilo de Vida vs Bienestar": {
+                icon: "fas fa-heartbeat",
+                description: "Explora la relación entre estilo de vida e indicadores de salud",
+                variables: "Ejercicio, Dieta, Sueño → Energía, Estado de ánimo, Salud general"
+            }
+        };
+        
+        const info = descriptions[datasetName] || {
+            icon: "fas fa-database",
+            description: "Dataset de ejemplo",
+            variables: "Variables X → Variables Y"
+        };
+        
+        return `
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="${info.icon} me-2"></i>
+                            ${datasetName.split(' - ')[0]}
+                        </h5>
+                        <p class="card-text">${info.description}</p>
+                        <div class="small text-muted mb-3">${info.variables}</div>
+                        <button class="btn btn-outline-primary btn-sm load-example" data-dataset="${datasetName}">
+                            <i class="fas fa-download me-2"></i>Cargar Dataset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Event delegation para botones de datasets de ejemplo
+    $(document).on('click', '.load-example', async function() {
+        const datasetName = $(this).data('dataset');
+        
+        showLoading('Cargando dataset de ejemplo...');
+        
+        try {
+            const response = await makeAjaxRequest('/api/load_example_dataset', 'POST', JSON.stringify({
+                dataset_name: datasetName
+            }));
+            
+            if (response.success) {
+                showAlert(response.message, 'success');
+                updateDataStatus(true, `Dataset "${datasetName}" cargado`);
+            }
+        } catch (error) {
+            showAlert('Error al cargar dataset: ' + error.message, 'error');
+        } finally {
+            hideLoading();
+        }
+    });
+    
+    async function loadDataExploration() {
+        if (!dataLoaded) {
+            $('#noDataMessage').show();
+            $('#dataExploration').hide();
+            return;
+        }
+        
+        try {
+            const response = await makeAjaxRequest('/api/get_data_info');
+            
+            if (response.success) {
+                $('#noDataMessage').hide();
+                $('#dataExploration').show();
+                
+                // Mostrar información de variables X
+                displayVariableInfo(response.x_info, '#xDataInfo');
+                
+                // Mostrar información de variables Y
+                displayVariableInfo(response.y_info, '#yDataInfo');
+                
+                // TODO: Agregar matrices de correlación y otros gráficos exploratorios
+            }
+        } catch (error) {
+            showAlert('Error al cargar exploración de datos: ' + error.message, 'error');
+        }
+    }
+    
+    function displayVariableInfo(info, container) {
+        const html = `
+            <div class="mb-3">
+                <h6>Dimensiones: ${info.shape[0]} filas × ${info.shape[1]} columnas</h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Media</th>
+                            <th>Std</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${info.columns.map(col => `
+                            <tr>
+                                <td><strong>${col}</strong></td>
+                                <td>${info.describe[col].mean.toFixed(2)}</td>
+                                <td>${info.describe[col].std.toFixed(2)}</td>
+                                <td>${info.describe[col].min.toFixed(2)}</td>
+                                <td>${info.describe[col].max.toFixed(2)}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+        
+        $(container).html(html);
+    }
+</script>
+{% endblock %}

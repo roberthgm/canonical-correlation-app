@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block title %}Resultados - Análisis de Regresión Canónica{% endblock %}
+
+{% block content %}
+<div class="results-section">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-chart-bar me-3"></i>
+                Resultados del Análisis
+            </h1>
+            <p class="lead">Visualiza y explora los resultados del análisis canónico</p>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Indicator -->
+<div class="progress-indicator">
+    <div class="progress-step completed">
+        <i class="fas fa-home fa-2x mb-2"></i>
+        <div>Inicio</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-book fa-2x mb-2"></i>
+        <div>Teoría</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-database fa-2x mb-2"></i>
+        <div>Datos</div>
+    </div>
+    <div class="progress-step completed">
+        <i class="fas fa-search fa-2x mb-2"></i>
+        <div>Análisis</div>
+    </div>
+    <div class="progress-step active">
+        <i class="fas fa-chart-bar fa-2x mb-2"></i>
+        <div>Resultados</div>
+    </div>
+    <div class="progress-step">
+        <i class="fas fa-lightbulb fa-2x mb-2"></i>
+        <div>Interpretación</div>
+    </div>
+</div>
+
+<!-- Loading State -->
+<div id="loadingResults" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+    <h4 class="mt-3">Cargando visualizaciones...</h4>
+    <p class="text-muted">Generando gráficos interactivos de los resultados</p>
+</div>
+
+<!-- Results Content -->
+<div id="resultsContent" style="display: none;">
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-link fa-2x text-primary mb-2"></i>
+                    <h4 id="totalPairs" class="text-primary">0</h4>
+                    <small class="text-muted">Pares Canónicos</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                    <h4 id="significantPairs" class="text-success">0</h4>
+                    <small class="text-muted">Pares Significativos</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-2x text-warning mb-2"></i>
+                    <h4 id="maxCorrelation" class="text-warning">0.000</h4>
+                    <small class="text-muted">Correlación Máxima</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-percentage fa-2x text-info mb-2"></i>
+                    <h4 id="varianceExplained" class="text-info">0.0%</h4>
+                    <small class="text-muted">Varianza Explicada</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Visualization Tabs -->
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-tabs nav-justified mb-4" id="resultsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="correlations-tab" data-bs-toggle="tab" data-bs-target="#correlations" type="button">
+                        <i class="fas fa-chart-bar me-2"></i>Correlaciones
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="variates-tab" data-bs-toggle="tab" data-bs-target="#variates" type="button">
+                        <i class="fas fa-scatter-chart me-2"></i>Variables Canónicas
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="loadings-tab" data-bs-toggle="tab" data-bs-target="#loadings" type="button">
+                        <i class="fas fa-weight-hanging me-2"></i>Cargas
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="heatmap-tab" data-bs-toggle="tab" data-bs-target="#heatmap" type="button">
+                        <i class="fas fa-th me-2"></i>Mapa de Calor
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="variance-tab" data-bs-toggle="tab" data-bs-target="#variance" type="button">
+                        <i class="fas fa-chart-area me-2"></i>Varianza
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="biplot-tab" data-bs-toggle="tab" data-bs-target="#biplot" type="button">
+                        <i class="fas fa-project-diagram me-2"></i>Biplot
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="resultsTabsContent">
+                <!-- Correlations Tab -->
+                <div class="tab-pane fade show active" id="correlations" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-chart-bar me-2"></i>Correlaciones Canónicas</h4>
+                            <p class="mb-0 text-muted">Fuerza de la relación entre cada par de variables canónicas</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="education-tip mb-3">
+                                <strong>Interpretación:</strong> Las correlaciones canónicas muestran qué tan fuerte es la relación lineal entre cada par de variables canónicas. 
+                                Los asteriscos (*) indican significancia estadística.
+                            </div>
+                            <div id="correlationsChart"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Variates Tab -->
+                <div class="tab-pane fade" id="variates" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-scatter-chart me-2"></i>Diagramas de Dispersión de Variables Canónicas</h4>
+                            <p class="mb-0 text-muted">Relación entre las variables canónicas de X e Y</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="education-tip mb-3">
+                                <strong>Interpretación:</strong> Cada gráfico muestra la relación entre un par de variables canónicas. 
+                                La línea de regresión indica la dirección y fuerza de la correlación.
+                            </div>
+                            <div id="variatesChart"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loadings Tab -->
+                <div class="tab-pane fade" id="loadings" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-weight-hanging me-2"></i>Cargas Canónicas</h4>
+                            <p class="mb-0 text-muted">Contribución de cada variable original a las variables canónicas</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="education-tip mb-3">
+                                <strong>Interpretación:</strong> Las cargas canónicas indican cuánto contribuye cada variable original a la variable canónica. 
+                                Valores altos (|carga| > 0.7) son muy importantes para interpretar esa dimensión canónica.
+                            </div>
+                            <div id="loadingsChart"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Heatmap Tab -->
+                <div class="tab-pane fade" id="heatmap" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-th me-2"></i>Mapa de Calor de Cargas</h4>
+                            <p class="mb-0 text-muted">Visualización matricial de las cargas canónicas</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="education-tip mb-3">
+                                <strong>Interpretación:</strong> Los colores intensos (azul/rojo) indican cargas altas. 
+                                Esto facilita identificar qué variables son más importantes para cada componente canónico.
+                            </div>
+                            <div id="heatmapChart"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Variance Tab -->
+                <div class="tab-pane fade" id="variance" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-chart-area me-2"></i>Varianza Explicada</h4>
+                            <p class="mb-0 text-muted">Proporción de varianza explicada por cada par canónico</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="education-tip mb-3">
+                                <strong>Interpretación:</strong> Muestra cuánta varianza de los datos originales es capturada por cada par canónico. 
+                                Los primeros pares usualmente explican más varianza.
+                            </div>
+                            <div id="varianceChart"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Biplot Tab -->
+                <div class="tab-pane fade" id="biplot" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-project-diagram me-2"></i>Biplot de Variables Canónicas</h4>
+                            <p class="mb-0 text-muted">Representación conjunta de observaciones y variables</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="education-tip mb-3">
+                                <strong>Interpretación:</strong> Los puntos representan las observaciones y los vectores las variables originales. 
+                                La longitud y dirección de los vectores indica la importancia y relación de cada variable.
+                            </div>
+                            <div id="biplotChart"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistical Tests -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-calculator me-2"></i>Pruebas de Significancia Estadística</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Prueba de Wilks' Lambda</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm" id="wilksTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Estadístico</th>
+                                            <th>Valor</th>
+                                            <th>p-valor</th>
+                                            <th>Significativo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Se llenará dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>Significancia por Par</h5>
+                            <div id="pairSignificance">
+                                <!-- Se llenará dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Next Steps -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3>¿Listo para interpretar?</h3>
+                <p class="text-muted">Ahora que has visto los resultados, es momento de interpretar qué significan para tu investigación.</p>
+                <a href="/interpretacion" class="btn btn-primary btn-lg">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    Continuar con Interpretación
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function() {
+        loadResults();
+    });
+    
+    async function loadResults() {
+        try {
+            // Mostrar loading
+            $('#loadingResults').show();
+            $('#resultsContent').hide();
+            
+            // Cargar visualizaciones
+            const response = await makeAjaxRequest('/api/get_visualizations');
+            
+            if (response.success) {
+                // Ocultar loading y mostrar contenido
+                $('#loadingResults').hide();
+                $('#resultsContent').show();
+                
+                // Insertar visualizaciones
+                insertVisualizations(response.visualizations);
+                
+                // Cargar métricas de resumen
+                await loadSummaryMetrics();
+                
+                // Cargar pruebas de significancia
+                await loadSignificanceTests();
+                
+            } else {
+                showAlert('Error al cargar las visualizaciones: ' + response.error, 'error');
+            }
+        } catch (error) {
+            $('#loadingResults').hide();
+            showAlert('Error al cargar los resultados: ' + error.message, 'error');
+            
+            // Mostrar mensaje de error
+            $('#resultsContent').html(`
+                <div class="alert alert-danger text-center">
+                    <h4><i class="fas fa-exclamation-triangle me-2"></i>Error al Cargar Resultados</h4>
+                    <p>No se pudieron cargar los resultados del análisis. Por favor, asegúrate de haber ejecutado el análisis primero.</p>
+                    <a href="/analisis" class="btn btn-warning">
+                        <i class="fas fa-arrow-left me-2"></i>Volver al Análisis
+                    </a>
+                </div>
+            `).show();
+        }
+    }
+    
+    function insertVisualizations(visualizations) {
+        // Insertar cada visualización en su contenedor correspondiente
+        if (visualizations.correlations) {
+            $('#correlationsChart').html(visualizations.correlations);
+        }
+        
+        if (visualizations.variates) {
+            $('#variatesChart').html(visualizations.variates);
+        }
+        
+        if (visualizations.loadings) {
+            $('#loadingsChart').html(visualizations.loadings);
+        }
+        
+        if (visualizations.heatmap) {
+            $('#heatmapChart').html(visualizations.heatmap);
+        }
+        
+        if (visualizations.variance) {
+            $('#varianceChart').html(visualizations.variance);
+        }
+        
+        if (visualizations.biplot) {
+            $('#biplotChart').html(visualizations.biplot);
+        }
+    }
+    
+    async function loadSummaryMetrics() {
+        try {
+            const response = await makeAjaxRequest('/api/get_interpretation');
+            
+            if (response.success) {
+                const interpretation = response.interpretation;
+                const significanceResults = response.significance_results;
+                
+                // Actualizar métricas de resumen
+                if (interpretation.pairs && interpretation.pairs.length > 0) {
+                    $('#totalPairs').text(interpretation.pairs.length);
+                    
+                    const significantCount = interpretation.pairs.filter(pair => pair.significant).length;
+                    $('#significantPairs').text(significantCount);
+                    
+                    const maxCorr = Math.max(...interpretation.pairs.map(pair => pair.correlation));
+                    $('#maxCorrelation').text(maxCorr.toFixed(3));
+                    
+                    const maxVariance = Math.max(...interpretation.pairs.map(pair => pair.variance_explained));
+                    $('#varianceExplained').text((maxVariance * 100).toFixed(1) + '%');
+                }
+            }
+        } catch (error) {
+            console.error('Error loading summary metrics:', error);
+        }
+    }
+    
+    async function loadSignificanceTests() {
+        try {
+            const response = await makeAjaxRequest('/api/get_interpretation');
+            
+            if (response.success) {
+                const significanceResults = response.significance_results;
+                const interpretation = response.interpretation;
+                
+                // Tabla de Wilks' Lambda
+                const wilksHtml = `
+                    <tr>
+                        <td>Wilks' Lambda</td>
+                        <td>${significanceResults.wilks_lambda.toFixed(4)}</td>
+                        <td>${significanceResults.f_p_value.toFixed(4)}</td>
+                        <td>
+                            <span class="badge ${significanceResults.f_p_value < 0.05 ? 'bg-success' : 'bg-danger'}">
+                                ${significanceResults.f_p_value < 0.05 ? 'Sí' : 'No'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+                $('#wilksTable tbody').html(wilksHtml);
+                
+                // Significancia por par
+                if (interpretation.pairs) {
+                    const pairsHtml = interpretation.pairs.map((pair, index) => `
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                            <span><strong>Par ${pair.pair}:</strong> r = ${pair.correlation.toFixed(3)}</span>
+                            <span class="badge ${pair.significant ? 'bg-success' : 'bg-secondary'}">
+                                ${pair.significant ? 'Significativo' : 'No significativo'}
+                            </span>
+                        </div>
+                    `).join('');
+                    
+                    $('#pairSignificance').html(pairsHtml);
+                }
+            }
+        } catch (error) {
+            console.error('Error loading significance tests:', error);
+        }
+    }
+</script>
+{% endblock %}
